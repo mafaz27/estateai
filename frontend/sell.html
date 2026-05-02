@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateAi - List Your Property</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html" style="color: var(--accent);">Sell</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html"><i class="fa-regular fa-heart"></i> Saved</a>
+            <a href="account.html" class="btn btn-primary">My Account</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" style="height: 45vh;">
+        <div class="hero-content">
+            <h1 class="hero-title">List Your <span class="text-accent">Property</span></h1>
+            <p class="hero-subtitle">Reach thousands of verified buyers and renters across Karnataka</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section style="padding: 5rem 5%; max-width: 800px; margin: 0 auto;">
+        <div style="background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); border: 1px solid var(--border);">
+            <h2 style="margin-bottom: 2rem; font-size: 1.8rem; color: var(--primary);">Property Details</h2>
+            <form id="sell-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Listing Type</label>
+                        <select class="filter-select" style="width: 100%;">
+                            <option>For Sale</option>
+                            <option>For Rent</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Property Type</label>
+                        <select class="filter-select" style="width: 100%;">
+                            <option>Apartment</option>
+                            <option>Villa</option>
+                            <option>House</option>
+                            <option>Plot</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Property Title</label>
+                    <input type="text" placeholder="e.g. 3BHK Apartment in Whitefield" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Location</label>
+                    <input type="text" placeholder="e.g. Whitefield, Bengaluru" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Bedrooms (BHK)</label>
+                        <input type="number" placeholder="3" min="1" max="10" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Bathrooms</label>
+                        <input type="number" placeholder="2" min="1" max="10" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Area (sqft)</label>
+                        <input type="number" placeholder="1200" min="100" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Asking Price (₹)</label>
+                    <input type="number" placeholder="5000000" min="0" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Description</label>
+                    <textarea rows="4" placeholder="Describe your property..." style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical;"></textarea>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Contact Email</label>
+                    <input type="email" placeholder="your@email.com" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self: flex-start; padding: 0.9rem 2.5rem; font-size: 1rem;">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Listing
+                </button>
+            </form>
+            <div id="sell-success" style="display: none; background: #d1fae5; color: #065f46; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; font-weight: 500; text-align: center;">
+                <i class="fa-solid fa-circle-check fa-2x" style="display:block; margin-bottom: 0.75rem;"></i>
+                Your listing has been submitted! Our team will review it within 24 hours.
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('sell-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('sell-form').style.display = 'none';
+            document.getElementById('sell-success').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateAi - My Account</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard {
+            max-width: 1000px; margin: 4rem auto; padding: 0 2rem;
+            display: grid; grid-template-columns: 250px 1fr; gap: 3rem;
+        }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { padding: 1rem; border-radius: 8px; cursor: pointer; margin-bottom: 0.5rem; }
+        .sidebar-menu li:hover { background: #e2e8f0; }
+        .sidebar-menu li.active { background: var(--primary); color: white; }
+        .stat-card { background: var(--bg-card); padding: 2rem; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html"><i class="fa-regular fa-heart"></i> Saved</a>
+            <a href="account.html" class="text-accent"><i class="fa-solid fa-user"></i> My Account</a>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</li>
+                <li onclick="window.location.href='saved.html'"><i class="fa-solid fa-heart"></i> Saved Homes</li>
+                <li><i class="fa-solid fa-house-user"></i> My Listings</li>
+                <li><i class="fa-solid fa-gear"></i> Settings</li>
+                <li style="color: red; margin-top: 2rem;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <h2 style="margin-bottom: 0.5rem;">Welcome back, User!</h2>
+            <p class="text-light" style="margin-bottom: 2rem;">Here is an overview of your real estate activity.</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="stat-card">
+                    <h1 class="text-accent">3</h1>
+                    <p>Saved Properties</p>
+                </div>
+                <div class="stat-card">
+                    <h1 class="text-accent">0</h1>
+                    <p>Active Listings</p>
+                </div>
+            </div>
+            
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 12px; border: 1px solid var(--border);">
+                <h3 style="margin-bottom: 1rem;">Recent Activity</h3>
+                <p class="text-light"><i class="fa-regular fa-clock"></i> You viewed "Grand Villa in Bengaluru" 2 hours ago.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

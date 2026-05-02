@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateAi - Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html" style="color: var(--accent);">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html"><i class="fa-regular fa-heart"></i> Saved</a>
+            <a href="account.html" class="btn btn-primary">My Account</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" style="height: 40vh;">
+        <div class="hero-content">
+            <h1 class="hero-title">Contact <span class="text-accent">Us</span></h1>
+            <p class="hero-subtitle">We're here to help you find your perfect home</p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section style="padding: 5rem 5%; max-width: 1200px; margin: 0 auto;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;">
+            <!-- Contact Info -->
+            <div>
+                <h2 style="font-size: 2rem; margin-bottom: 2rem; color: var(--primary);">Get in Touch</h2>
+                <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <i class="fa-solid fa-envelope fa-lg text-accent" style="margin-top: 0.2rem;"></i>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Email Us</h4>
+                            <p style="color: var(--text-light);">support@estateai.in</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <i class="fa-solid fa-location-dot fa-lg text-accent" style="margin-top: 0.2rem;"></i>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">Address</h4>
+                            <p style="color: var(--text-light);">No. 12, MG Road, Bengaluru, Karnataka 560001</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                        <i class="fa-brands fa-github fa-lg text-accent" style="margin-top: 0.2rem;"></i>
+                        <div>
+                            <h4 style="margin-bottom: 0.25rem;">GitHub</h4>
+                            <p style="color: var(--text-light);">github.com/estateai</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div style="background: white; padding: 2.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+                <h3 style="margin-bottom: 1.5rem; font-size: 1.5rem;">Send a Message</h3>
+                <form id="contact-form" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Name</label>
+                        <input type="text" id="contact-name" placeholder="John Doe" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email Address</label>
+                        <input type="email" id="contact-email" placeholder="john@example.com" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Message</label>
+                        <textarea id="contact-message" rows="5" placeholder="How can we help you?" required style="width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.95rem; resize: vertical;"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Send Message</button>
+                </form>
+                <div id="contact-success" style="display: none; background: #d1fae5; color: #065f46; padding: 1rem; border-radius: 8px; margin-top: 1rem; font-weight: 500;">
+                    <i class="fa-solid fa-circle-check"></i> Your message was sent! We'll get back to you within 24 hours.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('contact-form').style.display = 'none';
+            document.getElementById('contact-success').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

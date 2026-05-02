@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateAi - Saved Properties</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html" class="text-accent"><i class="fa-solid fa-heart"></i> Saved</a>
+            <a href="account.html"><i class="fa-regular fa-user"></i> My Account</a>
+        </div>
+    </nav>
+
+    <div style="padding: 4rem 5%; min-height: 60vh;">
+        <h2 class="section-title" style="text-align: left; margin-bottom: 1rem;"><i class="fa-regular fa-heart text-accent"></i> Your Saved Properties</h2>
+        <p class="text-light" style="margin-bottom: 2rem;">Here are the homes you've favorited. They are saved in your browser locally.</p>
+        
+        <div class="property-grid" id="saved-property-grid"></div>
+        <div id="empty-state" style="display:none; text-align:center; padding:3rem 2rem; color: var(--text-light);">
+            <i class="fa-regular fa-heart fa-3x" style="margin-bottom: 1rem; color: var(--border);"></i>
+            <p style="font-size: 1.1rem;">No saved properties yet. Browse listings and click the ❤️ to save properties here.</p>
+            <a href="listings.html" class="btn btn-primary" style="margin-top: 1.5rem;">Browse Listings</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        async function loadSavedProperties() {
+            const savedIds = getSavedProperties();
+            const grid = document.getElementById('saved-property-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (savedIds.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            // In a real app we'd pass IDs to backend, here we just fetch all and filter
+            const response = await fetch('/api/properties?limit=500'); // Fetch enough to find them
+            const data = await response.json();
+            const savedProps = data.data.filter(p => savedIds.includes(p.id));
+            
+            // Re-use render logic slightly modified
+            savedProps.forEach(prop => {
+                const formattedPrice = formatIndianPrice(prop.price);
+                const images = prop.image_url.split(',');
+                const card = document.createElement('div');
+                card.className = 'property-card';
+                card.innerHTML = `
+                    <div class="property-image">
+                        <img src="${images[0]}" alt="${prop.name}">
+                        <div class="property-badge" onclick="toggleSaveProperty(${prop.id}, this)"><i class="fa-solid fa-heart text-accent"></i></div>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-header-row">
+                            <h3 class="property-name">${prop.name}</h3>
+                            <div class="property-price">${formattedPrice} <span style="font-size: 0.8rem; color: var(--text-light); font-weight: normal;">${prop.listing_type === 'Rent' ? '/mo' : ''}</span></div>
+                        </div>
+                        <div class="property-location"><i class="fa-solid fa-location-dot text-light"></i> ${prop.location}, KA</div>
+                        <div class="property-features">
+                            <span><i class="fa-solid fa-bed text-light"></i> ${prop.beds} Beds</span>
+                            <span><i class="fa-solid fa-bath text-light"></i> ${prop.baths} Baths</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function checkEmptySavedState() {
+             const savedIds = getSavedProperties();
+             if (savedIds.length === 0) {
+                 document.getElementById('empty-state').style.display = 'block';
+             }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadSavedProperties);
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateAi - Discover Your Perfect Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html" style="color: var(--accent);">Home</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html"><i class="fa-regular fa-heart"></i> Saved</a>
+            <a href="account.html" class="btn btn-primary">My Account</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-brand font-serif">
+                <i class="fa-solid fa-house-chimney text-accent"></i>&nbsp;Estate<span class="text-accent">Ai</span>
+            </div>
+            <h1 class="hero-title">Find Your Perfect Home in Karnataka</h1>
+            <p class="hero-subtitle">AI-powered property search with real-time valuations across Bengaluru, Mysuru, Mangaluru and more.</p>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <h2 class="section-title">Explore by Category</h2>
+        <div class="category-grid">
+            <!-- Luxurious -->
+            <div class="category-card" onclick="window.location.href='listings.html?category=luxurious'">
+                <div class="category-header">
+                    <div class="category-title">
+                        <i class="fa-regular fa-gem text-accent"></i>
+                        Luxurious Residences
+                    </div>
+                    <a href="listings.html?category=luxurious" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">Explore</a>
+                </div>
+                <div class="category-image">
+                    <img src="assets/luxurious.png" alt="Luxurious Residences">
+                    <button class="carousel-btn prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <p class="category-desc">Premium villas and apartments with world-class amenities in prime Bengaluru locations. Starting from ₹1.5 Cr.</p>
+            </div>
+
+            <!-- Comfortable -->
+            <div class="category-card" onclick="window.location.href='listings.html?category=comfortable'">
+                <div class="category-header">
+                    <div class="category-title">
+                        <i class="fa-regular fa-couch text-accent"></i>
+                        Comfortable Homes
+                    </div>
+                    <a href="listings.html?category=comfortable" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">Explore</a>
+                </div>
+                <div class="category-image">
+                    <img src="assets/comfortable.png" alt="Comfortable Homes">
+                    <button class="carousel-btn prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <p class="category-desc">Well-designed homes for families and individuals seeking comfort and convenience. From ₹45 Lakhs.</p>
+            </div>
+
+            <!-- Value -->
+            <div class="category-card" onclick="window.location.href='listings.html?category=value'">
+                <div class="category-header">
+                    <div class="category-title">
+                        <i class="fa-regular fa-house-user text-accent"></i>
+                        Value Homes
+                    </div>
+                    <a href="listings.html?category=value" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">Explore</a>
+                </div>
+                <div class="category-image">
+                    <img src="assets/value.png" alt="Value Homes">
+                    <button class="carousel-btn prev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="carousel-dots">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <p class="category-desc">Affordable homes that meet your needs without compromising quality. Starting from ₹18 Lakhs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title">Why <span class="text-accent">EstateAi</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3 class="feature-title">AI Price Prediction</h3>
+                <p class="feature-desc">Machine learning valuations with 98% accuracy based on real Bengaluru market data.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-database"></i></div>
+                <h3 class="feature-title">Real Database</h3>
+                <p class="feature-desc">50,000+ properties sourced from verified listings across all major Karnataka cities.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="feature-title">Verified Listings</h3>
+                <p class="feature-desc">Every property is verified by our team before it goes live on the platform.</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="feature-title">Instant Results</h3>
+                <p class="feature-desc">Filter and sort hundreds of properties in milliseconds with our smart engine.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Banner -->
+    <div class="footer-banner">
+        <h3>Ready to Find Your Dream Home?</h3>
+        <p style="opacity: 0.8; margin-bottom: 1.5rem;">Browse our database of verified properties across Karnataka.</p>
+        <a href="listings.html" class="btn btn-primary">Browse All Properties</a>
+    </div>
+
+    <!-- Footer Features -->
+    <div class="footer-features">
+        <div class="footer-feature">
+            <div class="footer-feature-icon"><i class="fa-solid fa-headset"></i></div>
+            <div>
+                <h4>24/7 Support</h4>
+                <p>Our expert team is always available to help you find the right property.</p>
+            </div>
+        </div>
+        <div class="footer-feature">
+            <div class="footer-feature-icon"><i class="fa-solid fa-file-contract"></i></div>
+            <div>
+                <h4>Legal Assistance</h4>
+                <p>Get help with all your property documentation and legal requirements.</p>
+            </div>
+        </div>
+        <div class="footer-feature">
+            <div class="footer-feature-icon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div>
+                <h4>Home Loans</h4>
+                <p>Connect with top lenders for the best home loan rates in Karnataka.</p>
+            </div>
+        </div>
+        <div class="footer-feature">
+            <div class="footer-feature-icon"><i class="fa-solid fa-key"></i></div>
+            <div>
+                <h4>Property Management</h4>
+                <p>Full-service property management for landlords and investors.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

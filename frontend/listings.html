@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateAi - Listings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html">Sell</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html"><i class="fa-regular fa-heart"></i> Saved</a>
+            <a href="account.html"><i class="fa-regular fa-user"></i> My Account</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="listings-header">
+        <div>
+            <div style="color: var(--text-light); margin-bottom: 1rem;">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.8em; margin: 0 0.5rem;"></i> <span id="breadcrumb-category">Luxurious Residences</span>
+            </div>
+            <i id="header-icon" class="fa-regular fa-gem text-accent" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+            <h1 class="listings-title" id="page-title">Luxurious Residences</h1>
+            <p class="listings-subtitle" id="page-subtitle">Explore our handpicked collection of luxurious homes featuring premium amenities, elegant design, and prime locations.</p>
+        </div>
+    </section>
+
+    <!-- Filters Bar -->
+    <div class="filters-bar" id="filters-form">
+        <select class="filter-select" id="filter-location">
+            <option value="All Locations">📍 All Locations</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mysuru">Mysuru</option>
+            <option value="Hubballi">Hubballi</option>
+            <option value="Mangaluru">Mangaluru</option>
+            <option value="Belagavi">Belagavi</option>
+        </select>
+        <select class="filter-select" id="filter-price">
+            <option value="all">💰 Any Price</option>
+            <option value="0-5000000">Under ₹ 50 Lakhs</option>
+            <option value="5000000-10000000">₹ 50 Lakhs - ₹ 1 Cr</option>
+            <option value="10000000-50000000">₹ 1 Cr - ₹ 5 Cr</option>
+            <option value="50000000-999999999">Over ₹ 5 Cr</option>
+        </select>
+        <select class="filter-select" id="filter-type">
+            <option value="All Types">🏠 All Types</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Villa">Villa</option>
+            <option value="House">House</option>
+            <option value="Penthouse">Penthouse</option>
+        </select>
+        <select class="filter-select" id="filter-sort" style="margin-left: auto;">
+            <option value="recommended">🔃 Sort By: Recommended</option>
+            <option value="price_low">Price: Low to High</option>
+            <option value="price_high">Price: High to Low</option>
+        </select>
+    </div>
+
+    <!-- Meta Bar -->
+    <div class="listings-meta">
+        <div id="results-count">Showing results</div>
+        <div class="view-toggles">
+            <button class="active" id="view-grid"><i class="fa-solid fa-border-all"></i></button>
+            <button id="view-list"><i class="fa-solid fa-list"></i></button>
+        </div>
+    </div>
+
+    <!-- Property Grid -->
+    <div class="property-grid" id="property-grid">
+        <!-- Property Cards will be injected by script.js based on category -->
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="page-btn"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <span style="display: flex; align-items: center; padding: 0 0.5rem;">...</span>
+        <button class="page-btn">6</button>
+        <button class="page-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Bottom Banners -->
+    <div class="bottom-banners">
+        <div class="banner-card">
+            <i class="fa-solid fa-house-chimney banner-icon"></i>
+            <div class="banner-content">
+                <h3>Can't find what you're looking for?</h3>
+                <p>Let our AI find the perfect property for you.</p>
+                <button class="btn btn-primary" style="background-color: #d4af37; color: #0f172a;"><i class="fa-solid fa-wand-magic-sparkles"></i> Get Personalized Recommendations</button>
+            </div>
+        </div>
+        <div class="banner-card darker">
+            <div class="banner-content" style="width: 100%;">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to get the latest luxury listings and real estate insights.</p>
+                <div class="form-group">
+                    <input type="email" placeholder="Enter your email">
+                    <button class="btn btn-primary" style="background-color: #d4af37; color: #0f172a; border-radius: 0 8px 8px 0; border:none; padding: 0.75rem 1.5rem;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Features -->
+    <div class="footer-features">
+        <div class="footer-feature">
+            <i class="fa-solid fa-brain footer-feature-icon"></i>
+            <div>
+                <h4>AI-Powered Matching</h4>
+                <p>Smart recommendations tailored to you.</p>
+            </div>
+        </div>
+        <div class="footer-feature">
+            <i class="fa-regular fa-circle-check footer-feature-icon"></i>
+            <div>
+                <h4>Verified Listings</h4>
+                <p>All properties are verified for authenticity.</p>
+            </div>
+        </div>
+        <div class="footer-feature">
+            <i class="fa-solid fa-lock footer-feature-icon"></i>
+            <div>
+                <h4>Secure Transactions</h4>
+                <p>Safe, transparent, and hassle-free.</p>
+            </div>
+        </div>
+        <div class="footer-feature">
+            <i class="fa-solid fa-headset footer-feature-icon"></i>
+            <div>
+                <h4>24/7 Support</h4>
+                <p>Our experts are here to help you anytime.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
