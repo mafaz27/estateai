@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Price Predictor - EstateAi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="predictor-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <i class="fa-solid fa-house-chimney text-accent"></i>
+            Estate<span class="text-accent">Ai</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="predictor.html" style="color: var(--accent);">AI Predictor</a>
+            <a href="listings.html?listing_type=Buy">Buy</a>
+            <a href="listings.html?listing_type=Rent">Rent</a>
+            <a href="sell.html">Sell</a>
+        </div>
+        <div class="nav-actions">
+            <a href="saved.html"><i class="fa-regular fa-heart"></i> Saved</a>
+            <a href="account.html" class="btn btn-primary">My Account</a>
+        </div>
+    </nav>
+
+    <!-- Predictor Section -->
+    <section class="predictor-container">
+        <div class="predictor-content glass">
+            <h1 class="font-serif predictor-title"><i class="fa-solid fa-brain text-accent"></i> PrimeEstate ML Predictor</h1>
+            <p class="predictor-subtitle">Enter property details to get a real-time AI valuation based on thousands of market data points.</p>
+            
+            <form id="predictionForm" class="predictor-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location"><i class="fa-solid fa-location-dot"></i> Location</label>
+                        <select id="location" required>
+                            <option value="">Loading locations...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sqft"><i class="fa-solid fa-ruler-combined"></i> Total Square Feet</label>
+                        <input type="number" id="sqft" placeholder="e.g. 1500" min="300" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bhk"><i class="fa-solid fa-bed"></i> BHK (Bedrooms)</label>
+                        <select id="bhk" required>
+                            <option value="1">1 BHK</option>
+                            <option value="2">2 BHK</option>
+                            <option value="3">3 BHK</option>
+                            <option value="4">4 BHK</option>
+                            <option value="5">5+ BHK</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bath"><i class="fa-solid fa-bath"></i> Bathrooms</label>
+                        <select id="bath" required>
+                            <option value="1">1 Bath</option>
+                            <option value="2">2 Baths</option>
+                            <option value="3">3 Baths</option>
+                            <option value="4">4 Baths</option>
+                            <option value="5">5+ Baths</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary predict-btn" id="submitBtn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Predict Market Value
+                </button>
+            </form>
+
+            <!-- Result Card -->
+            <div id="resultCard" class="result-card hidden glass">
+                <p>Estimated Market Value</p>
+                <h2 id="priceResult" class="font-serif">₹ --</h2>
+                <div class="price-insight" id="priceInsight"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Load locations
+        fetch('/api/locations')
+            .then(res => res.json())
+            .then(locations => {
+                const select = document.getElementById('location');
+                select.innerHTML = '<option value="">Select a location</option>';
+                locations.forEach(loc => {
+                    const option = document.createElement('option');
+                    option.value = loc;
+                    option.textContent = loc;
+                    select.appendChild(option);
+                });
+            })
+            .catch(err => console.error('Error loading locations:', err));
+
+        // Handle form submission
+        document.getElementById('predictionForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const resultCard = document.getElementById('resultCard');
+            const priceResult = document.getElementById('priceResult');
+            
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Analyzing Market...';
+            submitBtn.disabled = true;
+
+            const payload = {
+                location: document.getElementById('location').value,
+                sqft: document.getElementById('sqft').value,
+                bhk: document.getElementById('bhk').value,
+                bath: document.getElementById('bath').value
+            };
+
+            try {
+                const response = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    const formatter = new Intl.NumberFormat('en-IN', {
+                        style: 'currency',
+                        currency: 'INR',
+                        maximumFractionDigits: 0
+                    });
+                    
+                    priceResult.textContent = formatter.format(data.estimated_price_inr);
+                    resultCard.classList.remove('hidden');
+                    resultCard.classList.add('fade-in');
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Prediction failed. Please try again.');
+            } finally {
+                submitBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> Predict Market Value';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

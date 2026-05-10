@@ -43,33 +43,45 @@
 
     <!-- Filters Bar -->
     <div class="filters-bar" id="filters-form">
-        <select class="filter-select" id="filter-location">
-            <option value="All Locations">📍 All Locations</option>
-            <option value="Bengaluru">Bengaluru</option>
-            <option value="Mysuru">Mysuru</option>
-            <option value="Hubballi">Hubballi</option>
-            <option value="Mangaluru">Mangaluru</option>
-            <option value="Belagavi">Belagavi</option>
-        </select>
-        <select class="filter-select" id="filter-price">
-            <option value="all">💰 Any Price</option>
-            <option value="0-5000000">Under ₹ 50 Lakhs</option>
-            <option value="5000000-10000000">₹ 50 Lakhs - ₹ 1 Cr</option>
-            <option value="10000000-50000000">₹ 1 Cr - ₹ 5 Cr</option>
-            <option value="50000000-999999999">Over ₹ 5 Cr</option>
-        </select>
-        <select class="filter-select" id="filter-type">
-            <option value="All Types">🏠 All Types</option>
-            <option value="Apartment">Apartment</option>
-            <option value="Villa">Villa</option>
-            <option value="House">House</option>
-            <option value="Penthouse">Penthouse</option>
-        </select>
-        <select class="filter-select" id="filter-sort" style="margin-left: auto;">
-            <option value="recommended">🔃 Sort By: Recommended</option>
-            <option value="price_low">Price: Low to High</option>
-            <option value="price_high">Price: High to Low</option>
-        </select>
+        <div style="position: relative; display: inline-flex; align-items: center;">
+            <i class="fa-solid fa-location-dot" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+            <select class="filter-select" id="filter-location" style="padding-left: 2.5rem;">
+                <option value="All Locations">All Locations</option>
+                <option value="Bengaluru">Bengaluru</option>
+                <option value="Mysuru">Mysuru</option>
+                <option value="Hubballi">Hubballi</option>
+                <option value="Mangaluru">Mangaluru</option>
+                <option value="Belagavi">Belagavi</option>
+            </select>
+        </div>
+        <div style="position: relative; display: inline-flex; align-items: center;">
+            <i class="fa-solid fa-indian-rupee-sign" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+            <select class="filter-select" id="filter-price" style="padding-left: 2.5rem;">
+                <option value="all">Any Price</option>
+                <option value="0-5000000">Under ₹ 50 Lakhs</option>
+                <option value="5000000-10000000">₹ 50 Lakhs - ₹ 1 Cr</option>
+                <option value="10000000-50000000">₹ 1 Cr - ₹ 5 Cr</option>
+                <option value="50000000-999999999">Over ₹ 5 Cr</option>
+            </select>
+        </div>
+        <div style="position: relative; display: inline-flex; align-items: center;">
+            <i class="fa-solid fa-house" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+            <select class="filter-select" id="filter-type" style="padding-left: 2.5rem;">
+                <option value="All Types">All Types</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+                <option value="Penthouse">Penthouse</option>
+            </select>
+        </div>
+        <div style="position: relative; display: inline-flex; align-items: center; margin-left: auto;">
+            <i class="fa-solid fa-arrow-down-short-wide" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+            <select class="filter-select" id="filter-sort" style="padding-left: 2.5rem;">
+                <option value="recommended">Sort By: Recommended</option>
+                <option value="price_low">Price: Low to High</option>
+                <option value="price_high">Price: High to Low</option>
+            </select>
+        </div>
     </div>
 
     <!-- Meta Bar -->
@@ -104,7 +116,7 @@
             <div class="banner-content">
                 <h3>Can't find what you're looking for?</h3>
                 <p>Let our AI find the perfect property for you.</p>
-                <button class="btn btn-primary" style="background-color: #d4af37; color: #0f172a;"><i class="fa-solid fa-wand-magic-sparkles"></i> Get Personalized Recommendations</button>
+                <button id="btn-get-recommendations" class="btn btn-primary" style="background-color: #d4af37; color: #0f172a;"><i class="fa-solid fa-wand-magic-sparkles"></i> Get Personalized Recommendations</button>
             </div>
         </div>
         <div class="banner-card darker">
@@ -148,6 +160,64 @@
                 <h4>24/7 Support</h4>
                 <p>Our experts are here to help you anytime.</p>
             </div>
+        </div>
+    </div>
+
+    <!-- AI Recommendation Modal -->
+    <div id="ai-modal" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <button class="modal-close" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <i class="fa-solid fa-wand-magic-sparkles text-accent" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                <h2 style="color: #fff; margin-bottom: 0.5rem;">AI Property Matcher</h2>
+                <p class="text-light" style="font-size: 0.95rem; line-height: 1.5;">Tell us what you're looking for, and our AI will instantly filter the market for your perfect match.</p>
+            </div>
+            <form id="ai-recommendation-form" class="modal-form">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #fff; font-weight: 500;">Preferred Location</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-location-dot" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+                        <select id="ai-loc" class="filter-select" style="width: 100%; padding-left: 2.5rem; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <option value="All Locations">Anywhere in Karnataka</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Mysuru">Mysuru</option>
+                            <option value="Hubballi">Hubballi</option>
+                            <option value="Mangaluru">Mangaluru</option>
+                            <option value="Belagavi">Belagavi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #fff; font-weight: 500;">Budget Range</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-indian-rupee-sign" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+                        <select id="ai-price" class="filter-select" style="width: 100%; padding-left: 2.5rem; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <option value="all">Any Budget</option>
+                            <option value="0-5000000">Starter (Under ₹50L)</option>
+                            <option value="5000000-10000000">Comfortable (₹50L - ₹1Cr)</option>
+                            <option value="10000000-50000000">Premium (₹1Cr - ₹5Cr)</option>
+                            <option value="50000000-999999999">Ultra Luxury (Over ₹5Cr)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #fff; font-weight: 500;">Property Type</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-house" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+                        <select id="ai-type" class="filter-select" style="width: 100%; padding-left: 2.5rem; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <option value="All Types">Any Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="House">Independent House</option>
+                            <option value="Penthouse">Penthouse</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="btn-run-ai" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; justify-content: center; position: relative;">
+                    <span id="ai-btn-text">Find My Perfect Match</span>
+                    <i id="ai-loading-icon" class="fa-solid fa-circle-notch fa-spin hidden" style="margin-left: 0.5rem; position: absolute; right: 1.5rem;"></i>
+                </button>
+            </form>
         </div>
     </div>
 

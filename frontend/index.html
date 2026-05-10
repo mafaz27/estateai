@@ -16,6 +16,7 @@
         </a>
         <div class="nav-links">
             <a href="index.html" style="color: var(--accent);">Home</a>
+            <a href="predictor.html">AI Predictor</a>
             <a href="listings.html?listing_type=Buy">Buy</a>
             <a href="listings.html?listing_type=Rent">Rent</a>
             <a href="sell.html">Sell</a>
@@ -30,12 +31,16 @@
 
     <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
+        <div class="hero-content glass" style="border-radius: 24px; padding: 3rem;">
             <div class="hero-brand font-serif">
                 <i class="fa-solid fa-house-chimney text-accent"></i>&nbsp;Estate<span class="text-accent">Ai</span>
             </div>
             <h1 class="hero-title">Find Your Perfect Home in Karnataka</h1>
-            <p class="hero-subtitle">AI-powered property search with real-time valuations across Bengaluru, Mysuru, Mangaluru and more.</p>
+            <p class="hero-subtitle" style="margin-bottom: 2rem;">AI-powered property search with real-time valuations across Bengaluru, Mysuru, Mangaluru and more.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="predictor.html" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Try AI Predictor</a>
+                <a href="listings.html" class="btn btn-outline"><i class="fa-solid fa-building"></i> Browse Properties</a>
+            </div>
         </div>
     </section>
 
@@ -139,10 +144,13 @@
     </section>
 
     <!-- Footer Banner -->
-    <div class="footer-banner">
-        <h3>Ready to Find Your Dream Home?</h3>
-        <p style="opacity: 0.8; margin-bottom: 1.5rem;">Browse our database of verified properties across Karnataka.</p>
-        <a href="listings.html" class="btn btn-primary">Browse All Properties</a>
+    <div class="footer-banner glass" style="border: 1px solid var(--accent);">
+        <h3 class="font-serif" style="font-size: 2.5rem; color: #fff;">Ready to Find Your Dream Home?</h3>
+        <p style="opacity: 0.8; margin-bottom: 2rem; color: var(--text-light); font-size: 1.1rem;">Browse our database of verified properties across Karnataka or get a real-time AI market valuation.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <button id="btn-get-recommendations" class="btn btn-primary" style="background-color: #d4af37; color: #0f172a;"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Property Matcher</button>
+            <a href="predictor.html" class="btn btn-outline">Try AI Price Predictor</a>
+        </div>
     </div>
 
     <!-- Footer Features -->
@@ -176,5 +184,64 @@
             </div>
         </div>
     </div>
+    <!-- AI Recommendation Modal -->
+    <div id="ai-modal" class="modal-overlay hidden">
+        <div class="modal-content glass">
+            <button class="modal-close" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <i class="fa-solid fa-wand-magic-sparkles text-accent" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                <h2 style="color: #fff; margin-bottom: 0.5rem;">AI Property Matcher</h2>
+                <p class="text-light" style="font-size: 0.95rem; line-height: 1.5;">Tell us what you're looking for, and our AI will instantly filter the market for your perfect match.</p>
+            </div>
+            <form id="ai-recommendation-form" class="modal-form">
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #fff; font-weight: 500;">Preferred Location</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-location-dot" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+                        <select id="ai-loc" class="filter-select" style="width: 100%; padding-left: 2.5rem; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <option value="All Locations">Anywhere in Karnataka</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Mysuru">Mysuru</option>
+                            <option value="Hubballi">Hubballi</option>
+                            <option value="Mangaluru">Mangaluru</option>
+                            <option value="Belagavi">Belagavi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #fff; font-weight: 500;">Budget Range</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-indian-rupee-sign" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+                        <select id="ai-price" class="filter-select" style="width: 100%; padding-left: 2.5rem; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <option value="all">Any Budget</option>
+                            <option value="0-5000000">Starter (Under ₹50L)</option>
+                            <option value="5000000-10000000">Comfortable (₹50L - ₹1Cr)</option>
+                            <option value="10000000-50000000">Premium (₹1Cr - ₹5Cr)</option>
+                            <option value="50000000-999999999">Ultra Luxury (Over ₹5Cr)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-bottom: 2rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; color: #fff; font-weight: 500;">Property Type</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-solid fa-house" style="position: absolute; left: 1rem; color: var(--accent); pointer-events: none;"></i>
+                        <select id="ai-type" class="filter-select" style="width: 100%; padding-left: 2.5rem; background: rgba(255,255,255,0.05); color: #fff; border: 1px solid var(--border);">
+                            <option value="All Types">Any Type</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Villa">Villa</option>
+                            <option value="House">Independent House</option>
+                            <option value="Penthouse">Penthouse</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="btn-run-ai" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; justify-content: center; position: relative;">
+                    <span id="ai-btn-text">Find My Perfect Match</span>
+                    <i id="ai-loading-icon" class="fa-solid fa-circle-notch fa-spin hidden" style="margin-left: 0.5rem; position: absolute; right: 1.5rem;"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>

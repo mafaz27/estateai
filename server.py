@@ -1,15 +1,30 @@
 from flask import Flask, send_from_directory, request, jsonify
+from flask_cors import CORS
 import sqlite3
 import os
+import joblib
+import pandas as pd
 
 PORT = int(os.environ.get("PORT", 8080))
 
 app = Flask(__name__, static_folder='frontend', static_url_path='')
+CORS(app) # Enable CORS for all domains so Netlify can communicate with it
 
 def get_db_connection():
     conn = sqlite3.connect('estateai.db')
     conn.row_factory = sqlite3.Row
     return conn
+
+# Load ML Models
+try:
+    model = joblib.load("rf_model.joblib")
+    model_features = joblib.load("model_columnn.joblib")
+    ml_locations = [col.replace("location_", "") for col in model_features if col.startswith("location_")]
+except Exception as e:
+    print(f"Warning: ML models could not be loaded. Prediction API will not work. Error: {e}")
+    model = None
+    model_features = []
+    ml_locations = []
 
 # Serve frontend files
 @app.route('/')
@@ -91,6 +106,46 @@ def get_properties():
         'limit': limit,
         'total_pages': (total_count + limit - 1) // limit
     })
+
+# API Endpoint for Locations
+@app.route('/api/locations')
+def get_locations():
+    return jsonify(sorted(ml_locations))
+
+# API Endpoint for Price Prediction
+@app.route('/api/predict', methods=['POST'])
+def predict_price():
+    if not model:
+        return jsonify({'error': 'ML model not available'}), 503
+        
+    try:
+        data = request.json
+        location = data.get('location')
+        sqft = float(data.get('sqft'))
+        bath = int(data.get('bath'))
+        bhk = int(data.get('bhk'))
+        
+        # Prepare input
+        input_dict = {col: 0 for col in model_features}
+        input_dict['total_sqft'] = sqft
+        input_dict['bath'] = bath
+        input_dict['bhk'] = bhk
+        
+        loc_col = f"location_{location}"
+        if loc_col in input_dict:
+            input_dict[loc_col] = 1
+            
+        input_df = pd.DataFrame([input_dict])
+        prediction = model.predict(input_df)
+        price = float(f"{prediction[0]:.2f}")
+        
+        # Price is in Lakhs, return both lakhs and absolute format
+        return jsonify({
+            'estimated_price_lakhs': price,
+            'estimated_price_inr': price * 100000
+        })
+    except Exception as e:
+        return jsonify({'error': str(e)}), 400
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=PORT, debug=False)

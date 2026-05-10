@@ -1,3 +1,9 @@
+// Replace this with your PythonAnywhere URL after deployment
+// For local testing, it automatically uses an empty string (current domain)
+const API_BASE_URL = window.location.hostname.includes('localhost') || window.location.hostname.includes('127.0.0.1') || window.location.hostname === ''
+    ? '' 
+    : 'https://YOUR_USERNAME.pythonanywhere.com';
+
 let currentPage = 1;
 let currentCategory = 'all';
 let currentListingType = '';
@@ -57,7 +63,7 @@ async function fetchProperties() {
     }
 
     try {
-        const response = await fetch(url);
+        const response = await fetch(API_BASE_URL + url);
         const data = await response.json();
         renderProperties(data);
     } catch (error) {
@@ -169,6 +175,17 @@ document.addEventListener('DOMContentLoaded', () => {
     currentCategory = urlParams.get('category') || 'all';
     currentListingType = urlParams.get('listing_type') || '';
 
+    // Initialize filters if provided in URL (e.g. from AI Matcher redirect)
+    const initLocation = urlParams.get('location');
+    const initPrice = urlParams.get('price');
+    const initType = urlParams.get('type');
+    const initSort = urlParams.get('sort');
+
+    if (initLocation && document.getElementById('filter-location')) document.getElementById('filter-location').value = initLocation;
+    if (initPrice && document.getElementById('filter-price')) document.getElementById('filter-price').value = initPrice;
+    if (initType && document.getElementById('filter-type')) document.getElementById('filter-type').value = initType;
+    if (initSort && document.getElementById('filter-sort')) document.getElementById('filter-sort').value = initSort;
+
     const pageTitle = document.getElementById('page-title');
     const pageSubtitle = document.getElementById('page-subtitle');
     const breadcrumbCategory = document.getElementById('breadcrumb-category');
@@ -259,3 +276,87 @@ function toggleSaveProperty(id, iconElement) {
         }
     }
 }
+
+// --- AI Recommendation Modal Logic ---
+document.addEventListener('DOMContentLoaded', () => {
+    const aiModal = document.getElementById('ai-modal');
+    const btnGetRec = document.getElementById('btn-get-recommendations');
+    const closeModal = document.getElementById('close-modal');
+    const aiForm = document.getElementById('ai-recommendation-form');
+
+    if (btnGetRec && aiModal) {
+        btnGetRec.addEventListener('click', () => {
+            aiModal.classList.remove('hidden');
+        });
+    }
+
+    if (closeModal && aiModal) {
+        closeModal.addEventListener('click', () => {
+            aiModal.classList.add('hidden');
+        });
+    }
+
+    if (aiForm) {
+        aiForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const btnRun = document.getElementById('btn-run-ai');
+            const btnText = document.getElementById('ai-btn-text');
+            const btnIcon = document.getElementById('ai-loading-icon');
+
+            // Set Loading State
+            btnText.textContent = "AI is analyzing the market...";
+            btnIcon.classList.remove('hidden');
+            btnRun.disabled = true;
+            btnRun.style.opacity = '0.8';
+
+            // Simulate AI Processing Time
+            setTimeout(() => {
+                // Get AI Preferences
+                const aiLoc = document.getElementById('ai-loc').value;
+                const aiPrice = document.getElementById('ai-price').value;
+                const aiType = document.getElementById('ai-type').value;
+
+                // Apply to main filters
+                const filterLoc = document.getElementById('filter-location');
+                const filterPrice = document.getElementById('filter-price');
+                const filterType = document.getElementById('filter-type');
+                const filterSort = document.getElementById('filter-sort');
+
+                if (filterLoc) filterLoc.value = aiLoc;
+                if (filterPrice) filterPrice.value = aiPrice;
+                if (filterType) filterType.value = aiType;
+                if (filterSort) filterSort.value = 'recommended'; // Always sort by recommended for AI
+
+                // Close Modal
+                aiModal.classList.add('hidden');
+
+                // Reset Button State
+                btnText.textContent = "Find My Perfect Match";
+                btnIcon.classList.add('hidden');
+                btnRun.disabled = false;
+                btnRun.style.opacity = '1';
+
+                if (window.location.pathname.includes('listings.html') || window.location.pathname === '/' || window.location.pathname.endsWith('/')) {
+                    // Check if we actually have the filters on the page (we only do on listings.html)
+                    const filtersForm = document.getElementById('filters-form');
+                    if (filtersForm) {
+                        currentPage = 1;
+                        fetchProperties().then(() => {
+                            filtersForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            filtersForm.style.transition = 'box-shadow 0.3s ease';
+                            filtersForm.style.boxShadow = '0 0 20px rgba(212, 175, 55, 0.4)';
+                            setTimeout(() => {
+                                filtersForm.style.boxShadow = 'none';
+                            }, 2000);
+                        });
+                    } else {
+                        window.location.href = `listings.html?location=${encodeURIComponent(aiLoc)}&price=${encodeURIComponent(aiPrice)}&type=${encodeURIComponent(aiType)}&sort=recommended`;
+                    }
+                } else {
+                    window.location.href = `listings.html?location=${encodeURIComponent(aiLoc)}&price=${encodeURIComponent(aiPrice)}&type=${encodeURIComponent(aiType)}&sort=recommended`;
+                }
+            }, 1500); // 1.5 seconds loading for effect
+        });
+    }
+});

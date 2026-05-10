@@ -35,7 +35,7 @@
         <div class="property-grid" id="saved-property-grid"></div>
         <div id="empty-state" style="display:none; text-align:center; padding:3rem 2rem; color: var(--text-light);">
             <i class="fa-regular fa-heart fa-3x" style="margin-bottom: 1rem; color: var(--border);"></i>
-            <p style="font-size: 1.1rem;">No saved properties yet. Browse listings and click the ❤️ to save properties here.</p>
+            <p style="font-size: 1.1rem;">No saved properties yet. Browse listings and click the <i class="fa-solid fa-heart text-accent"></i> to save properties here.</p>
             <a href="listings.html" class="btn btn-primary" style="margin-top: 1.5rem;">Browse Listings</a>
         </div>
     </div>
@@ -52,8 +52,13 @@
                 return;
             }
 
+            // Change this to your PythonAnywhere URL once you deploy
+            const API_BASE_URL = window.location.hostname.includes('localhost') || window.location.hostname.includes('127.0.0.1') || window.location.hostname === ''
+                ? '' 
+                : 'https://YOUR_USERNAME.pythonanywhere.com';
+
             // In a real app we'd pass IDs to backend, here we just fetch all and filter
-            const response = await fetch('/api/properties?limit=500'); // Fetch enough to find them
+            const response = await fetch(`${API_BASE_URL}/api/properties?limit=500`); // Fetch enough to find them
             const data = await response.json();
             const savedProps = data.data.filter(p => savedIds.includes(p.id));
             
